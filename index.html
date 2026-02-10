@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promise Day 🤍</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Playfair Display', serif;
+}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#ffc1dc,#12000d);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Envelope */
+.envelope{
+  width:min(92vw,420px);
+  height:260px;
+  background:linear-gradient(145deg,#ffd1e8,#ff9fcf);
+  border-radius:20px;
+  position:relative;
+  box-shadow:0 30px 80px rgba(255,120,180,.6);
+  perspective:1400px;
+  cursor:pointer;
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  width:100%;
+  height:50%;
+  background:linear-gradient(145deg,#ffe3f2,#ffaad7);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform 1s ease;
+}
+
+.envelope.open .flap{
+  transform:rotateX(160deg);
+}
+
+/* Letter */
+.letter{
+  position:absolute;
+  inset:14px;
+  background:rgba(0,0,0,.88);
+  border-radius:16px;
+  padding:18px;
+  opacity:0;
+  transform:translateY(70px);
+  transition:all 1s ease;
+  overflow-y:auto;
+}
+
+.envelope.open .letter{
+  opacity:1;
+  transform:translateY(-45px);
+}
+
+/* Text */
+.text{
+  color:#fff;
+  font-size:1.05rem;
+  line-height:1.6;
+  text-align:left;
+  text-shadow:
+    0 0 6px rgba(255,190,220,.8),
+    0 0 18px rgba(255,120,180,.7);
+}
+
+.text p{
+  margin-bottom:12px;
+}
+
+/* Button */
+button{
+  margin-top:14px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:22px;
+  font-size:1rem;
+  font-weight:600;
+  background:linear-gradient(135deg,#ff6fae,#ffd1e8);
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,182,193,.8);
+}
+
+.hint{
+  margin-top:6px;
+  text-align:center;
+  font-size:.75rem;
+  color:rgba(255,255,255,.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="env">
+  <div class="flap"></div>
+
+  <div class="letter">
+    <div class="text" id="text"></div>
+    <button id="btn">Accept 🤍</button>
+    <div class="hint">open slowly</div>
+  </div>
+</div>
+
+<script>
+const letterText = `
+<p><strong>Hey cute one,</strong></p>
+
+<p>Since the week is still not over and the biggest surprise is still due,  
+I thought I’d continue the little ritual of Valentine’s Week in my own way.</p>
+
+<p>So on this Promise Day, I want to promise something simple.  
+I’ll try to slow things down a bit — not rush into anything too early, and not throw all my emotions on you at once.  
+I want things to feel comfortable, natural, and right.</p>
+
+<p>But I also know myself well enough to admit one thing —  
+I won’t promise to hold myself back completely or stop doing things for you, because that’s kind of impossible for me 😅  
+That’s just how I am when I genuinely care.</p>
+
+<p>I promise to surprise you in different little ways, not because I want to impress you, but because for me, you honestly deserve every inch of it.  
+Even the smallest effort feels worth it when it’s for you.</p>
+
+<p>And even if there are moments of ignoring or selective replies 😔,  
+I don’t want that to stop me from being honest or thoughtful in my own way.</p>
+
+<p>And most importantly, I promise to know more about you, understand you, and understand your feelings to the fullest ♥️</p>
+
+<p>By the way, I really hope you like the <em>cute one</em> name I gave you 🥹  
+It just felt right.</p>
+
+<p>So yes, this is my Promise Day one —  
+not something heavy, not something rushed —  
+just a small, honest promise from where I stand.</p>
+`;
+
+const env = document.getElementById("env");
+const text = document.getElementById("text");
+const btn = document.getElementById("btn");
+
+env.addEventListener("click", () => {
+  env.classList.add("open");
+  text.innerHTML = letterText;
+});
+
+btn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  btn.innerText = "🧸🤍";
+});
+</script>
+
+</body>
+</html>
